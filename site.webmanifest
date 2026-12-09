@@ -1,0 +1,9 @@
+{
+  "name": "HopeNest Foundation",
+  "short_name": "HopeNest",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }],
+  "theme_color": "#174D36",
+  "background_color": "#F7F6F0",
+  "display": "standalone",
+  "start_url": "/"
+}

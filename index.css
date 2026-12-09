@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+body { @apply bg-warm font-body text-charcoal antialiased; }
+h1, h2, h3, h4 { @apply font-heading tracking-tight; text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: #E6A12B; color: #263A32; }
+:focus-visible { outline: 3px solid #E6A12B; outline-offset: 3px; }
+
+/* Hero settles in on load */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+.rise-2 { animation-delay: .15s; }
+.rise-3 { animation-delay: .3s; }
+
+/* Gentle float for hero badges */
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.float { animation: float 6s ease-in-out infinite; }
+.float-2 { animation-delay: -3s; }
+
+/* Sections fade up as they scroll into view */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise, .float { animation: none; }
+  .reveal { opacity: 1; transform: none; }
+  * { transition-duration: .01ms !important; }
+}
